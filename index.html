@@ -1,156 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Happy Birthday, Jiji</title>
+<meta charset="UTF-8" />
+<title>Happy Birthday, Jiji</title>
 
-  <!-- Poetic / handwritten-style font -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: linear-gradient(180deg, #6a1bb1, #8e44ad);
-    font-family: 'Quicksand', sans-serif;
-    color: #4a2c6b;
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #6a1bb1, #8e44ad);
+  font-family: 'Quicksand', sans-serif;
+  color: #4a2c6b;
+  overflow-y: auto;
+}
 
-    /* 🔑 allow page scroll */
-    overflow-y: auto;
-  }
-
-  /* 🌌 floating stars */
-  .star {
-    position: fixed;
-    width: 4px;
-    height: 4px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
-    z-index: 0;
-  }
-
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.2; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.4); }
-  }
-
-  /* 🎂 Card wrapper */
-  .card-wrapper {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* 🔑 top-align for long letters */
-    padding: 40px 16px;
-  }
-
-  /* 🎂 Card */
-  .card {
-    background: #f7f0fb;
-    width: 100%;
-    max-width: 520px;
-    border-radius: 24px;
-    padding: 28px 26px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    display: flex;
-    flex-direction: column;
-    animation: fadeIn 1.5s ease forwards;
-    z-index: 1;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  h1 {
-    text-align: center;
-    color: #7a2cbf;
-    margin: 10px 0 18px;
-    font-family: 'Playfair Display', serif;
-  }
-
-  .icons {
-    text-align: center;
-    font-size: 22px;
-  }
-
-  /* 📜 Letter — now scrolls properly */
-  .letter {
-    border: 2px dashed #c9a4f0;
-    border-radius: 18px;
-    padding: 18px;
-    margin-top: 12px;
-
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    line-height: 1.75;
-    color: #5a3b78;
-  }
-
-  .letter p {
-    margin-bottom: 18px;
-  }
-
-  .greeting {
-    text-align: center;
-    font-weight: 500;
-  }
-
-  .closing {
-    text-align: center;
-    margin-top: 30px;
-  }
-</style>
-
-</head>
-
-<body>
-
-  <!-- 🌌 Stars -->
-  <div class="star" style="top:10%; left:15%; animation-delay:0s;"></div>
-  <div class="star" style="top:30%; left:80%; animation-delay:1s;"></div>
-  <div class="star" style="top:60%; left:20%; animation-delay:2s;"></div>
-  <div class="star" style="top:75%; left:70%; animation-delay:1.5s;"></div>
-  <div class="star" style="top:45%; left:50%; animation-delay:0.5s;"></div>
-  <!-- 🌌 Celestial background -->
-  <div class="celestial">
-  <div class="moon"></div>
-  <div class="sun"></div>
-  <div class="planet"></div>
-
-  <!-- ✨ scattered stars -->
-  <div class="star" style="top:10%; left:15%;"></div>
-  <div class="star" style="top:20%; left:80%;"></div>
-  <div class="star" style="top:35%; left:5%;"></div>
-  <div class="star" style="top:45%; left:90%;"></div>
-  <div class="star" style="top:60%; left:20%;"></div>
-  <div class="star" style="top:70%; left:85%;"></div>
-  <div class="star" style="top:85%; left:40%;"></div>
-  <div class="star" style="top:15%; left:50%;"></div>
-</div>
-
-
-
-
-  /* 🌌 Floating celestial objects */
+/* 🌌 celestial layer */
 .celestial {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 1;
+  z-index: 0;
 }
 
 /* ✨ stars */
 .star {
   position: absolute;
-  width: 2px;
-  height: 2px;
+  width: 3px;
+  height: 3px;
   background: white;
   border-radius: 50%;
   opacity: 0.8;
@@ -159,7 +42,7 @@
 
 @keyframes twinkle {
   from { opacity: 0.3; transform: scale(1); }
-  to { opacity: 1; transform: scale(1.6); }
+  to { opacity: 1; transform: scale(1.5); }
 }
 
 /* 🌙 moon */
@@ -198,99 +81,155 @@
   box-shadow: 0 0 40px rgba(160,100,255,0.6);
 }
 
-/* make sure card stays above */
+/* 🎂 card wrapper */
 .card-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
   position: relative;
   z-index: 5;
 }
 
-  <!-- 🎂 Card -->
+/* 🎂 card */
+.card {
+  background: #f7f0fb;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 24px;
+  padding: 28px 26px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  text-align: center;
+  color: #7a2cbf;
+  margin: 10px 0 18px;
+  font-family: 'Playfair Display', serif;
+}
+
+.icons {
+  text-align: center;
+  font-size: 22px;
+}
+
+/* 📜 letter */
+.letter {
+  border: 2px dashed #c9a4f0;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 12px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  line-height: 1.75;
+  color: #5a3b78;
+}
+
+.letter p {
+  margin-bottom: 18px;
+}
+
+.greeting {
+  text-align: center;
+  font-weight: 500;
+}
+
+.closing {
+  text-align: center;
+  margin-top: 30px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌌 background -->
+<div class="celestial">
+  <div class="moon"></div>
+  <div class="sun"></div>
+  <div class="planet"></div>
+
+  <div class="star" style="top:10%; left:15%;"></div>
+  <div class="star" style="top:20%; left:80%;"></div>
+  <div class="star" style="top:35%; left:5%;"></div>
+  <div class="star" style="top:45%; left:90%;"></div>
+  <div class="star" style="top:60%; left:20%;"></div>
+  <div class="star" style="top:70%; left:85%;"></div>
+  <div class="star" style="top:85%; left:40%;"></div>
+  <div class="star" style="top:15%; left:50%;"></div>
+</div>
+
+<!-- 🎂 card -->
+<div class="card-wrapper">
   <div class="card">
     <div class="icons">🎂 🌙 ✨ 🎉</div>
     <h1>Happy Birthday!</h1>
 
-    <div class="letter-container">
-  <p class="greeting">Hello, Jiji.</p>
+    <div class="letter">
+      <p class="greeting">Hello, Jiji.</p>
 
-  <p>
-    You know, sometimes I wonder—if the sky could hold a person, if the stars could reflect a soul, I feel like you would be there. Like a galaxy that is quiet yet shimmering, a myth walking in a world of the ordinary yet carrying a kind of magic that not everyone can reach. A presence so delicate that even without words, it can be felt—a universe quietly opening a small door for those who notice, inviting them to witness the beauty in the smallest moments.
-  </p>
+      <!-- ✨ your entire letter stays unchanged ✨ -->
+       <p>You know, sometimes I wonder—if the sky could hold a person, if the stars could reflect a soul, I feel like you would be there. Like a galaxy that is quiet yet shimmering, a myth walking in a world of the ordinary yet carrying a kind of magic that not everyone can reach. A presence so delicate that even without words, it can be felt—a universe quietly opening a small door for those who notice, inviting them to witness the beauty in the smallest moments.</p>
 
-  <p>
-    I imagine you moving through the world like a constellation slowly tracing its path across the night sky. Every glance, every smile, every small gesture is like a star lighting a path, not for everyone, but for those who are paying attention. There’s a rhythm to the way you exist, a calm certainty that doesn’t demand recognition yet draws people in naturally. You are like the quiet turning of the cosmos—soft, steady, and full of life, yet carrying a depth that feels almost infinite.
-  </p>
+        <p>I imagine you moving through the world like a constellation slowly tracing its path across the night sky. Every glance, every smile, every small gesture is like a star lighting a path, not for everyone, but for those who are paying attention. There’s a rhythm to the way you exist, a calm certainty that doesn’t demand recognition yet draws people in naturally. You are like the quiet turning of the cosmos—soft, steady, and full of life, yet carrying a depth that feels almost infinite.</p>
 
-  <p>
-    Sometimes I think of myths—stories told about beings who carry secrets, power, and beauty that the world can’t fully understand. That’s the kind of aura you give off: like a story quietly told with every laugh, every thoughtful silence, every subtle movement. There’s a wisdom in you, not loud or showy, but present in the way you notice the world, the way you see kindness in the small things, and the way you hold yourself without pretense. Even when you are silent about what you feel, I feel it anyway, like the gravity of a star subtly pulling everything toward it.
-  </p>
+        <p>Sometimes I think of myths—stories told about beings who carry secrets, power, and beauty that the world can’t fully understand. That’s the kind of aura you give off: like a story quietly told with every laugh, every thoughtful silence, every subtle movement. There’s a wisdom in you, not loud or showy, but present in the way you notice the world, the way you see kindness in the small things, and the way you hold yourself without pretense. Even when you are silent about what you feel, I feel it anyway, like the gravity of a star subtly pulling everything toward it.</p>
 
-  <p>
-    There’s a softness in you that makes the world seem gentler, a lightness that balances the weight of everything around. You inspire without knowing it—through the way you look at things, the way you carry moments as if they matter, and the way you allow yourself to exist fully in your own truth. You are a constellation of feelings, experiences, and quiet strength, each piece shining in its own way, but together forming something breathtaking.
-  </p>
+        <p>There’s a softness in you that makes the world seem gentler, a lightness that balances the weight of everything around. You inspire without knowing it—through the way you look at things, the way you carry moments as if they matter, and the way you allow yourself to exist fully in your own truth. You are a constellation of feelings, experiences, and quiet strength, each piece shining in its own way, but together forming something breathtaking.</p>
 
-  <p>
-    Even without words, you touch people’s lives. You touch mine. You turn ordinary moments into ones I can’t forget, and in ways I don’t always understand. You are a quiet miracle, a galaxy in human form, a myth walking through the tangible world—and I am endlessly grateful that you exist.
-  </p>
+        <p>Even without words, you touch people’s lives. You touch mine. You turn ordinary moments into ones I can’t forget, and in ways I don’t always understand. You are a quiet miracle, a galaxy in human form, a myth walking through the tangible world—and I am endlessly grateful that you exist.</p>
 
-  <p>
-    This morning, the sun was already high when I looked outside. Yung klase ng umaga na hindi nagmamadali—warm, tahimik, at parang sinasabi lang na okay lang huminga sandali. Ang ganda ng araw today, and somehow it felt right to start by thinking of you.
-  </p>
+        <p>This morning, the sun was already high when I looked outside. Yung klase ng umaga na hindi nagmamadali—warm, tahimik, at parang sinasabi lang na okay lang huminga sandali. Ang ganda ng araw today, and somehow it felt right to start by thinking of you.</p>
 
-  <p>
-    I just wanted to greet you a very gentle happy birthday. Walang masyadong ingay, walang pressure—just a simple wish that you enjoy today. This is your special day after all. Isang maliit na marka sa oras kung saan you outgrow your past year, dala-dala lahat ng realizations, lessons, and experiences na pinagdaanan mo hanggang makarating ka dito, sa birthday mo today.
-  </p>
+        <p>I just wanted to greet you a very gentle happy birthday. Walang masyadong ingay, walang pressure—just a simple wish that you enjoy today. This is your special day after all. Isang maliit na marka sa oras kung saan you outgrow your past year, dala-dala lahat ng realizations, lessons, and experiences na pinagdaanan mo hanggang makarating ka dito, sa birthday mo today.</p>
 
-  <p>
-    And honestly, I’m proud of you. Hindi lang basta proud—pero yung tahimik na uri ng paghanga. Proud ako sa paraan ng pagpili mo ng gusto mo, sa tapang mong sundin kung ano yung tama para sa’yo. The things you do, the way you move, the way you decide—ang mature mo sa maraming bagay, kahit minsan hindi mo sinasabi.
-  </p>
+        <p>And honestly, I’m proud of you. Hindi lang basta proud—pero yung tahimik na uri ng paghanga. Proud ako sa paraan ng pagpili mo ng gusto mo, sa tapang mong sundin kung ano yung tama para sa’yo. The things you do, the way you move, the way you decide—ang mature mo sa maraming bagay, kahit minsan hindi mo sinasabi.</p>
 
-  <p>
-    There’s something about the way you carry yourself. Hindi pilit, hindi palabas. You have this calm confidence, parang alam mo kung kailan lalaban at kailan magpapahinga. And your smile—every time I see it when we meet, parang may natutunaw sa loob ko. It’s simple, pero totoo. May warmth na hindi mo kailangang ipaliwanag.
-  </p>
+        <p>There’s something about the way you carry yourself. Hindi pilit, hindi palabas. You have this calm confidence, parang alam mo kung kailan lalaban at kailan magpapahinga. And your smile—every time I see it when we meet, parang may natutunaw sa loob ko. It’s simple, pero totoo. May warmth na hindi mo kailangang ipaliwanag.</p>
 
-  <p>
-    Minsan naman, I notice that other look. Yung tahimik, yung medyo mabigat. I ask, and you don’t always say. So I wait. Hindi dahil wala akong pakialam, but because I respect you. I know everyone has their own timing, their own way of opening up. Maybe hindi pa ngayon, maybe hindi pa sa akin—and I understand that naman. Trust isn’t something you force. It grows when it’s ready.
-  </p>
+        <p>Minsan naman, I notice that other look. Yung tahimik, yung medyo mabigat. I ask, and you don’t always say. So I wait. Hindi dahil wala akong pakialam, but because I respect you. I know everyone has their own timing, their own way of opening up. Maybe hindi pa ngayon, maybe hindi pa sa akin—and I understand that naman. Trust isn’t something you force. It grows when it’s ready.</p>
 
-  <p>
-    You really have your own way of seeing the world. The way you notice small things, the way you understand kindness, the way you appreciate everyday moments as if they matter—because they really do. The way you handle yourself, the way you know how to be around people, how you treat them with care, awareness, and respect. Alam mong makisama, alam mong umintindi, at alam mong maging mabuti without making it look like effort.
-  </p>
+        <p>You really have your own way of seeing the world. The way you notice small things, the way you understand kindness, the way you appreciate everyday moments as if they matter—because they really do. The way you handle yourself, the way you know how to be around people, how you treat them with care, awareness, and respect. Alam mong makisama, alam mong umintindi, at alam mong maging mabuti without making it look like effort.</p>
 
-  <p>
-    You light my world in ways you probably don’t even realize. Kahit hindi mo alam, your presence does that. You inspire my writing—my words found direction because of you. You inspire parts of myself I’m still discovering. And for that, I’m truly thankful. Hindi lang sa isip, but also in heart and soul.
-  </p>
+        <p>You light my world in ways you probably don’t even realize. Kahit hindi mo alam, your presence does that. You inspire my writing—my words found direction because of you. You inspire parts of myself I’m still discovering. And for that, I’m truly thankful. Hindi lang sa isip, but also in heart and soul.</p>
 
-  <p>
-    On your birthday, I just wish you a day that feels like sunlight on a calm morning, like the quiet sparkle of stars in a clear night sky—a day that gives you warmth when things feel cold, small smiles when moments feel heavy, and simple happiness in the smallest things around you. I just wish you a day that’s kind to you. A year end that gives you clarity when things feel confusing, strength when days feel heavy, and quiet happiness when you least expect it. I hope you keep becoming the person you’re growing into—slowly, honestly, in your own way.
-  </p>
+        <p>On your birthday, I just wish you a day that feels like sunlight on a calm morning, like the quiet sparkle of stars in a clear night sky—a day that gives you warmth when things feel cold, small smiles when moments feel heavy, and simple happiness in the smallest things around you.</p>
 
-  <p>
-    Thank you for being you. Thank you for the presence you give, even unknowingly. And thank you for being someone worth writing to.
-  </p>
+        <p>I just wish you a day that’s kind to you. A year end that gives you clarity when things feel confusing, strength when days feel heavy, and quiet happiness when you least expect it. I hope you keep becoming the person you’re growing into—slowly, honestly, in your own way.</p>
 
-  <p class="closing">
-  Enjoy your day, Jiji.<br>
-  You deserve every gentle moment of it.
-  </p>
+        <p>Thank you for being you. Thank you for the presence you give, even unknowingly. And thank you for being someone worth writing to.</p>
+
+      <p class="closing">
+        Enjoy your day, Jiji.<br>
+        You deserve every gentle moment of it.
+      </p>
+    </div>
+
+    <p style="text-align:center; margin-top:20px;">
+      May your day be gentle,<br>
+      your night full of stars,<br>
+      and your year wrapped in quiet happiness.
+    </p>
+
+    <footer>
+      Made with 💜 and pure admiration :)
+    </footer>
+  </div>
 </div>
-<p>
-May your day be gentle,
-your night full of stars,
-and your year wrapped in quiet happiness.
-</p>
 
-
-<footer>
-Made with 💜 and pure admiration :)
-</footer>
-</div>
 </body>
 </html>
-</body>
-</html>
-
-
-
-
-
-
