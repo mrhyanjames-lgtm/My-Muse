@@ -7,107 +7,106 @@
   <!-- Poetic / handwritten-style font -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+  * {
+    box-sizing: border-box;
+  }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #6a1bb1, #8e44ad);
-      font-family: 'Quicksand', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      color: #4a2c6b;
-    }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #6a1bb1, #8e44ad);
+    font-family: 'Quicksand', sans-serif;
+    color: #4a2c6b;
 
-    /* 🌌 floating stars */
-    .star {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: rgba(255,255,255,0.8);
-      border-radius: 50%;
-      animation: twinkle 3s infinite ease-in-out;
-    }
+    /* 🔑 allow page scroll */
+    overflow-y: auto;
+  }
 
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.4); }
-    }
+  /* 🌌 floating stars */
+  .star {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+    z-index: 0;
+  }
 
-    /* 🎂 Card */
-    .card {
-      background: #f7f0fb;
-      width: 90%;
-      max-width: 520px;
-      max-height: 85vh;
-      border-radius: 24px;
-      padding: 28px 26px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      display: flex;
-      flex-direction: column;
-      animation: fadeIn 1.5s ease forwards;
-    }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  /* 🎂 Card wrapper */
+  .card-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 🔑 top-align for long letters */
+    padding: 40px 16px;
+  }
 
-    h1 {
-      text-align: center;
-      color: #7a2cbf;
-      margin: 10px 0 18px;
-      font-family: 'Playfair Display', serif;
-    }
+  /* 🎂 Card */
+  .card {
+    background: #f7f0fb;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 24px;
+    padding: 28px 26px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 1.5s ease forwards;
+    z-index: 1;
+  }
 
-    .icons {
-      text-align: center;
-      font-size: 22px;
-    }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    /* 📜 Scrollable letter */
-    .letter {
-      border: 2px dashed #c9a4f0;
-      border-radius: 18px;
-      padding: 18px;
-      overflow-y: auto;
-      flex-grow: 1;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      line-height: 1.75;
-      color: #5a3b78;
-      scrollbar-width: thin;
-    }
+  h1 {
+    text-align: center;
+    color: #7a2cbf;
+    margin: 10px 0 18px;
+    font-family: 'Playfair Display', serif;
+  }
 
-    .letter p {
-      margin-bottom: 18px;
-    }
+  .icons {
+    text-align: center;
+    font-size: 22px;
+  }
 
-    .greeting {
-      text-align: center;
-      font-weight: 500;
-    }
+  /* 📜 Letter — now scrolls properly */
+  .letter {
+    border: 2px dashed #c9a4f0;
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 12px;
 
-    .closing {
-      text-align: center;
-      margin-top: 30px;
-    }
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    line-height: 1.75;
+    color: #5a3b78;
+  }
 
-    /* Custom scrollbar (Chrome) */
-    .letter::-webkit-scrollbar {
-      width: 6px;
-    }
+  .letter p {
+    margin-bottom: 18px;
+  }
 
-    .letter::-webkit-scrollbar-thumb {
-      background: #c9a4f0;
-      border-radius: 10px;
-    }
-  </style>
+  .greeting {
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .closing {
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
+
 </head>
 
 <body>
@@ -203,5 +202,6 @@ Made with 💜 and pure admiration :)
 </html>
 </body>
 </html>
+
 
 
